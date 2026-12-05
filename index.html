@@ -1,1 +1,160 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10284f">
+  <title>GST Calculator India – Free Online GST, CGST, SGST & IGST Calculator</title>
+  <meta name="description" content="Calculate GST in India instantly with free GST inclusive, exclusive, CGST, SGST, IGST, reverse GST and invoice calculators. No login or backend required.">
+  <meta name="keywords" content="GST calculator India, GST inclusive calculator, GST exclusive calculator, CGST calculator, SGST calculator, IGST calculator, reverse GST calculator, GST invoice calculator">
+  <meta property="og:title" content="GST Calculator India – Free Online GST Calculator">
+  <meta property="og:description" content="Fast, private and easy GST calculations for India. Calculate GST, CGST, SGST, IGST and invoice totals.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="./">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="GSTCalc India home">
+        <span class="brand-mark">G</span><span>GSTCalc<span class="brand-light"> India</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#calculators">Calculators</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE · FAST · PRIVATE</div>
+          <h1>GST calculations.<br><span>Made clear.</span></h1>
+          <p>Calculate GST amounts, split taxes and prepare invoice totals in seconds. A practical, free toolkit for everyday GST calculations in India.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculators">Explore calculators <span>→</span></a>
+            <span class="privacy-note">✓ Calculations stay in your browser</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Example GST calculation">
+          <div class="hero-card-top"><span>QUICK EXAMPLE</span><span class="live-dot">● LIVE</span></div>
+          <div class="hero-card-label">Taxable value</div>
+          <div class="hero-amount">₹10,000.00</div>
+          <div class="hero-card-line"><span>GST rate</span><strong>18%</strong></div>
+          <div class="hero-card-line"><span>GST amount</span><strong>₹1,800.00</strong></div>
+          <div class="hero-card-total"><span>Total amount</span><strong>₹11,800.00</strong></div>
+          <div class="split-pills"><span>CGST ₹900</span><span>SGST ₹900</span></div>
+        </div>
+      </div>
+      <div class="hero-decoration"></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>8</strong><span>Useful calculators</span></div>
+      <div><strong>4</strong><span>Common GST rates</span></div>
+      <div><strong>100%</strong><span>Browser-based</span></div>
+      <div><strong>₹0</strong><span>To use</span></div>
+    </section>
+
+    <section class="section calculator-section" id="calculators">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE TOOLKIT</div><h2>Choose your calculator</h2></div>
+        <p>Pick the calculation that matches the amount or tax split you need.</p>
+      </div>
+      <div class="tool-layout">
+        <aside class="tool-sidebar">
+          <div class="sidebar-title">GST TOOLS</div>
+          <button class="tool-link active" data-tool="gst"><span class="tool-icon">%</span> GST Calculator <span>›</span></button>
+          <button class="tool-link" data-tool="inclusive"><span class="tool-icon">＋</span> GST Inclusive <span>›</span></button>
+          <button class="tool-link" data-tool="exclusive"><span class="tool-icon">−</span> GST Exclusive <span>›</span></button>
+          <button class="tool-link" data-tool="cgst"><span class="tool-icon">C</span> CGST Calculator <span>›</span></button>
+          <button class="tool-link" data-tool="sgst"><span class="tool-icon">S</span> SGST Calculator <span>›</span></button>
+          <button class="tool-link" data-tool="igst"><span class="tool-icon">I</span> IGST Calculator <span>›</span></button>
+          <button class="tool-link" data-tool="reverse"><span class="tool-icon">↶</span> Reverse GST <span>›</span></button>
+          <button class="tool-link" data-tool="invoice"><span class="tool-icon">▤</span> GST Invoice <span>›</span></button>
+          <div class="sidebar-help"><strong>Need a quick tip?</strong><p>For an amount that already includes GST, use the Inclusive or Reverse GST calculator.</p></div>
+        </aside>
+
+        <div class="calculator-panel">
+          <div class="panel-heading">
+            <div><div class="eyebrow" id="toolEyebrow">STANDARD CALCULATION</div><h3 id="toolTitle">GST Calculator</h3><p id="toolDescription">Add GST to a taxable amount and see the tax breakdown.</p></div>
+            <span class="panel-tag">FREE TOOL</span>
+          </div>
+
+          <div id="singleCalculator">
+            <div class="form-grid">
+              <label class="field field-wide"><span id="amountLabel">Taxable amount (₹)</span><div class="input-wrap"><span>₹</span><input id="amount" type="number" min="0" step="0.01" value="10000" inputmode="decimal"></div></label>
+              <label class="field"><span>GST rate</span><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="custom">Custom rate</option></select></label>
+              <label class="field hidden" id="customRateField"><span>Custom GST rate (%)</span><input id="customRate" type="number" min="0" max="100" step="0.01" value="18"></label>
+              <label class="field" id="taxTypeField"><span>Supply type</span><select id="taxType"><option value="intra">Intra-state (CGST + SGST)</option><option value="inter">Inter-state (IGST)</option></select></label>
+            </div>
+            <div class="button-row"><button class="btn btn-primary" id="calculateBtn">Calculate GST <span>→</span></button><button class="btn btn-secondary" id="resetBtn">↺ Reset</button></div>
+          </div>
+
+          <div id="invoiceCalculator" class="hidden">
+            <div class="invoice-topline"><p>Add products or services. Each line can have its own quantity, price and GST rate.</p><button class="btn btn-secondary btn-small" id="addItemBtn">＋ Add item</button></div>
+            <div class="invoice-table-wrap">
+              <table class="invoice-table"><thead><tr><th>Item description</th><th>Qty</th><th>Rate (₹)</th><th>GST</th><th></th></tr></thead><tbody id="invoiceRows"></tbody></table>
+            </div>
+            <div class="form-grid invoice-options">
+              <label class="field"><span>Supply type</span><select id="invoiceTaxType"><option value="intra">Intra-state (CGST + SGST)</option><option value="inter">Inter-state (IGST)</option></select></label>
+              <label class="field"><span>Rounding</span><select id="rounding"><option value="paise">Keep paise (2 decimals)</option><option value="rupee">Round final total to rupee</option></select></label>
+            </div>
+            <div class="button-row"><button class="btn btn-primary" id="invoiceCalculate">Calculate invoice <span>→</span></button><button class="btn btn-secondary" id="invoiceReset">↺ Reset</button></div>
+          </div>
+
+          <div class="results" id="results" aria-live="polite">
+            <div class="results-head"><div><span class="eyebrow">YOUR BREAKDOWN</span><h4>Calculation results</h4></div><span class="result-status">Ready to calculate</span></div>
+            <div class="result-total"><span id="totalLabel">Final amount</span><strong id="finalAmount">₹11,800.00</strong><small id="totalCaption">Including GST</small></div>
+            <div class="result-grid">
+              <div class="result-cell"><span>Taxable amount</span><strong id="taxableResult">₹10,000.00</strong></div>
+              <div class="result-cell"><span>GST amount</span><strong id="gstResult">₹1,800.00</strong></div>
+              <div class="result-cell"><span>CGST</span><strong id="cgstResult">₹900.00</strong></div>
+              <div class="result-cell"><span>SGST</span><strong id="sgstResult">₹900.00</strong></div>
+              <div class="result-cell"><span>IGST</span><strong id="igstResult">₹0.00</strong></div>
+              <div class="result-cell"><span>GST rate</span><strong id="rateResult">18%</strong></div>
+            </div>
+            <div class="result-actions"><button class="btn btn-copy" id="copyBtn">▣ Copy results</button><span id="copyMessage" role="status"></span></div>
+          </div>
+          <p class="panel-footnote">Amounts are calculated mathematically using the rate and inputs you provide. Check the applicable GST treatment and rounding requirements for your transaction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section explainer-section">
+      <div class="section-heading"><div><div class="eyebrow">UNDERSTAND THE BASICS</div><h2>Which GST calculator should you use?</h2></div><p>Not sure where to start? Here is what each tool is designed to calculate.</p></div>
+      <div class="explainer-grid">
+        <article class="explain-card"><span class="explain-icon">%</span><h3>GST Calculator</h3><p>Calculate GST on a taxable value and view the final amount, with a CGST/SGST or IGST split.</p></article>
+        <article class="explain-card"><span class="explain-icon">＋</span><h3>GST Inclusive</h3><p>Break an amount that already includes GST into its taxable value and GST component.</p></article>
+        <article class="explain-card"><span class="explain-icon">−</span><h3>GST Exclusive</h3><p>Add GST to a base price to find the tax amount and the total payable amount.</p></article>
+        <article class="explain-card"><span class="explain-icon">C/S</span><h3>CGST & SGST</h3><p>For an intra-state calculation, split the total GST equally between CGST and SGST.</p></article>
+        <article class="explain-card"><span class="explain-icon">I</span><h3>IGST Calculator</h3><p>Calculate integrated GST as one tax amount for an inter-state calculation.</p></article>
+        <article class="explain-card"><span class="explain-icon">↶</span><h3>Reverse GST</h3><p>Work backwards from a GST-inclusive total to estimate its pre-tax value and tax.</p></article>
+        <article class="explain-card"><span class="explain-icon">▤</span><h3>GST Invoice</h3><p>Enter multiple line items to calculate taxable value, tax components and an invoice total.</p></article>
+        <article class="explain-card"><span class="explain-icon">✓</span><h3>Private by design</h3><p>No account, database or paid API. Your entered values are processed in this browser session.</p></article>
+      </div>
+    </section>
+
+    <section class="section info-section" id="about">
+      <div class="info-copy"><div class="eyebrow">ABOUT GSTCALC INDIA</div><h2>A straightforward tool for everyday calculations.</h2><p>GSTCalc India is an independent browser-based calculator project intended to make common GST arithmetic easier to understand. It provides simple calculations for taxable values, GST amounts, tax splits and invoice totals.</p><p>This website is not affiliated with the Government of India, the GST Council or any tax authority.</p></div>
+      <div class="info-stat"><strong>01</strong><h3>Enter your values</h3><p>Choose a calculator, enter an amount and select a rate.</p><strong>02</strong><h3>Review the breakdown</h3><p>See the taxable value, tax components and total.</p><strong>03</strong><h3>Copy your result</h3><p>Copy the calculation summary for your own reference.</p></div>
+    </section>
+
+    <section class="section legal-section" id="contact">
+      <div class="legal-card"><div class="eyebrow">CONTACT</div><h2>Questions or feedback?</h2><p>For website feedback, corrections or suggestions, contact the site owner at the email address configured by the site publisher.</p><p class="contact-placeholder">Replace <strong>your-email@example.com</strong> in this page with your published contact email before deployment.</p></div>
+      <div class="legal-card" id="privacy"><div class="eyebrow">PRIVACY POLICY</div><h2>Your calculations stay local.</h2><p>This static website does not send calculator inputs to a server. Calculations run in JavaScript in your browser. The site does not require an account and does not intentionally collect the values you enter into its calculators.</p><p>Your hosting provider or browser may process standard technical information, such as requests and IP addresses, under their own policies. If you add analytics, advertising, forms or third-party services later, update this policy to describe them accurately.</p></div>
+      <div class="legal-card" id="disclaimer"><div class="eyebrow">DISCLAIMER</div><h2>Use as a calculation aid.</h2><p>This tool is provided for general informational and arithmetic purposes only. It is not tax, legal, accounting or financial advice, and it does not determine whether a supply is taxable, the correct classification, place of supply, eligibility for input tax credit, exemptions, cess or other legal treatment.</p><p>GST rates and rules can depend on the nature of the supply and applicable notifications. Verify the correct rate, tax treatment, invoice requirements and rounding rules with current official guidance or a qualified professional before relying on a result. No official status or accuracy guarantee is claimed.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">G</span><span>GSTCalc<span class="brand-light"> India</span></span></a><span>Independent GST calculation tool · © <span id="year"></span></span><div><a href="#privacy">Privacy</a><a href="#disclaimer">Disclaimer</a><a href="#contact">Contact</a></div></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
